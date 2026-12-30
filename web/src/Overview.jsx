@@ -706,6 +706,7 @@ export default function Overview({ view: viewProp }) {
   return (
     <DetailProvider>
     <div className={`overview view-${view}`} ref={rootRef}>
+      <h1 className="sr-only">{items.find((item) => item.id === view)?.label}</h1>
       <Boundary label="Views"><ViewBar items={items} current={view} howOpen={howOpen} onHow={(force) => { if (force) openHow(); else setHowOpen((v) => !v); }} sheet={!!controls} /></Boundary>
       {howOpen && <Boundary label="How to read this page"><HowToRead id="howto" onClose={() => setHowOpen(false)} /></Boundary>}
       {/* attention first: Needs you, then the Unusual flags, Running now, Queue, Paused */}
